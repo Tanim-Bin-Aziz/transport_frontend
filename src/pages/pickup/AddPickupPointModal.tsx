@@ -49,8 +49,8 @@ export default function AddPickupPointModal({
       const token = localStorage.getItem("token");
 
       const url = isEdit
-        ? `http://localhost:5000/pickup-points/${pickupPoint.id}`
-        : `http://localhost:5000/pickup-points`;
+        ? `https://transport-backend-murex.vercel.app/pickup-points/${pickupPoint.id}`
+        : `https://transport-backend-murex.vercel.app/pickup-points`;
 
       const method = isEdit ? "PUT" : "POST";
 

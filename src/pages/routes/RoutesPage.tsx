@@ -18,12 +18,15 @@ export default function RoutePage() {
   const fetchRoutes = async () => {
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:5000/routes", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
+      const res = await fetch(
+        "https://transport-backend-murex.vercel.app/routes",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
         },
-      });
+      );
 
       const data = await res.json();
       setRoutes(Array.isArray(data) ? data : []);
@@ -52,13 +55,16 @@ export default function RoutePage() {
 
     await toast.promise(
       (async () => {
-        const res = await fetch(`http://localhost:5000/routes/${routeId}`, {
-          method: "DELETE",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
+        const res = await fetch(
+          `https://transport-backend-murex.vercel.app/routes/${routeId}`,
+          {
+            method: "DELETE",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
           },
-        });
+        );
 
         let data: any = null;
         try {

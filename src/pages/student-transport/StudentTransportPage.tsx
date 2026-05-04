@@ -22,9 +22,12 @@ export default function StudentTransportPage() {
   const fetchStudents = async () => {
     setLoading(true);
     try {
-      const res = await axios.get<Student[]>("http://localhost:5000/students", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const res = await axios.get<Student[]>(
+        "https://transport-backend-murex.vercel.app/students",
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      );
 
       setStudents(
         (res.data || []).map((s) => ({
@@ -43,7 +46,7 @@ export default function StudentTransportPage() {
   const fetchAssignments = async () => {
     try {
       const res = await axios.get<TransportAssignment[]>(
-        "http://localhost:5000/transport-assignments",
+        "https://transport-backend-murex.vercel.app/transport-assignments",
         { headers: { Authorization: `Bearer ${token}` } },
       );
       setAssignments(res.data || []);
@@ -55,7 +58,7 @@ export default function StudentTransportPage() {
   const fetchFeeRecords = async () => {
     try {
       const res = await axios.get<TransportFeeRecord[]>(
-        "http://localhost:5000/transport-assignments/student-transport-fees",
+        "https://transport-backend-murex.vercel.app/transport-assignments/student-transport-fees",
         { headers: { Authorization: `Bearer ${token}` } },
       );
       setFeeRecords(res.data || []);

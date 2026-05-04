@@ -29,10 +29,10 @@ export default function AddRoutePickupModal({
     if (!open) return;
 
     Promise.all([
-      fetch("http://localhost:5000/routes", {
+      fetch("https://transport-backend-murex.vercel.app/routes", {
         headers: { Authorization: `Bearer ${token}` },
       }).then((r) => r.json()),
-      fetch("http://localhost:5000/pickup-points", {
+      fetch("https://transport-backend-murex.vercel.app/pickup-points", {
         headers: { Authorization: `Bearer ${token}` },
       }).then((r) => r.json()),
     ]).then(([r, p]) => {
@@ -51,8 +51,8 @@ export default function AddRoutePickupModal({
 
     await fetch(
       editData
-        ? `http://localhost:5000/routes-pickup/${editData.id}`
-        : "http://localhost:5000/routes-pickup",
+        ? `https://transport-backend-murex.vercel.app/routes-pickup/${editData.id}`
+        : "https://transport-backend-murex.vercel.app/routes-pickup",
       {
         method: editData ? "PUT" : "POST",
         headers: {

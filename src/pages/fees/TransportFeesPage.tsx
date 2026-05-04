@@ -20,12 +20,15 @@ export default function TransportFeesPage() {
   const fetchFees = async () => {
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:5000/transport-fees", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
+      const res = await fetch(
+        "https://transport-backend-murex.vercel.app/transport-fees",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
         },
-      });
+      );
 
       const data = await res.json();
       setFees(Array.isArray(data) ? data : []);
@@ -51,13 +54,16 @@ export default function TransportFeesPage() {
     if (!confirm("Are you sure you want to delete this transport fee?")) return;
 
     try {
-      const res = await fetch(`http://localhost:5000/transport-fees/${id}`, {
-        method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
+      const res = await fetch(
+        `https://transport-backend-murex.vercel.app/transport-fees/${id}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
         },
-      });
+      );
 
       const data = await res.json();
 

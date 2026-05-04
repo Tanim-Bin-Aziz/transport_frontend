@@ -48,8 +48,8 @@ export default function AddRouteModal({
     try {
       const token = localStorage.getItem("token");
       const url = route
-        ? `http://localhost:5000/routes/${route.id}`
-        : "http://localhost:5000/routes";
+        ? `https://transport-backend-murex.vercel.app/routes/${route.id}`
+        : "https://transport-backend-murex.vercel.app/routes";
       const method = route ? "PUT" : "POST";
 
       const res = await fetch(url, {

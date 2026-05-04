@@ -18,12 +18,15 @@ export default function VehiclePage() {
   const fetchVehicles = async () => {
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:5000/vehicles", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
+      const res = await fetch(
+        "https://transport-backend-murex.vercel.app/vehicles",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
         },
-      });
+      );
 
       const data = await res.json();
       setVehicles(Array.isArray(data) ? data : []);
@@ -62,13 +65,16 @@ export default function VehiclePage() {
 
     await toast.promise(
       (async () => {
-        const res = await fetch(`http://localhost:5000/vehicles/${v.id}`, {
-          method: "DELETE",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
+        const res = await fetch(
+          `https://transport-backend-murex.vercel.app/vehicles/${v.id}`,
+          {
+            method: "DELETE",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
           },
-        });
+        );
 
         let data: any = null;
         try {

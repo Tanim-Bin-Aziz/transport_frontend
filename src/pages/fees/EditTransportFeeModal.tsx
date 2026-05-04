@@ -42,12 +42,15 @@ export default function EditTransportFeeModal({
     const fetchRoutes = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await fetch("http://localhost:5000/routes", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
+        const res = await fetch(
+          "https://transport-backend-murex.vercel.app/routes",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
           },
-        });
+        );
         const data = await res.json();
         setRoutes(Array.isArray(data) ? data : []);
       } catch (err) {
@@ -72,7 +75,7 @@ export default function EditTransportFeeModal({
       const token = localStorage.getItem("token");
 
       const res = await fetch(
-        `http://localhost:5000/transport-fees/${fee.id}`,
+        `https://transport-backend-murex.vercel.app/transport-fees/${fee.id}`,
         {
           method: "PUT",
           headers: {

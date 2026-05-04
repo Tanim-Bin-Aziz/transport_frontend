@@ -39,7 +39,7 @@ export default function AssignVehicleModal({
         }
 
         const res = await fetch(
-          "http://localhost:5000/vehicle-assignments/options",
+          "https://transport-backend-murex.vercel.app/vehicle-assignments/options",
           {
             headers: { Authorization: `Bearer ${token}` },
           },
@@ -88,14 +88,17 @@ export default function AssignVehicleModal({
         return;
       }
 
-      const res = await fetch("http://localhost:5000/vehicle-assignments", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+      const res = await fetch(
+        "https://transport-backend-murex.vercel.app/vehicle-assignments",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ routeId, vehicleId }),
         },
-        body: JSON.stringify({ routeId, vehicleId }),
-      });
+      );
 
       if (!res.ok) {
         const contentType = res.headers.get("content-type") || "";

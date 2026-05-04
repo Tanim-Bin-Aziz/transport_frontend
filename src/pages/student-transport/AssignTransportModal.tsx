@@ -21,9 +21,12 @@ export default function AssignTransportModal({
   useEffect(() => {
     const token = localStorage.getItem("token");
     axios
-      .get<Route[]>("http://localhost:5000/transport-assignments/routes", {
-        headers: { Authorization: `Bearer ${token}` },
-      })
+      .get<Route[]>(
+        "https://transport-backend-murex.vercel.app/transport-assignments/routes",
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      )
       .then((res) => {
         console.log("Fetched routes from backend:", res.data);
         setRoutes(res.data || []);
@@ -54,7 +57,7 @@ export default function AssignTransportModal({
     try {
       const token = localStorage.getItem("token");
       await axios.post(
-        "http://localhost:5000/transport-assignments/assign",
+        "https://transport-backend-murex.vercel.app/transport-assignments/assign",
         {
           studentId: selectedStudent,
           routeId: selectedRoute,

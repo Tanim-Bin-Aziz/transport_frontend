@@ -30,9 +30,13 @@ export default function AddStudentModal({
 
       const payload = { ...form, phone: form.phone.toString() };
 
-      await axios.post("http://localhost:5000/students", payload, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      await axios.post(
+        "https://transport-backend-murex.vercel.app/students",
+        payload,
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      );
 
       onSuccess();
       onClose();

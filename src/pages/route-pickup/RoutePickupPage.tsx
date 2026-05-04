@@ -34,11 +34,14 @@ export default function RoutePickupPage() {
 
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:5000/routes-pickup", {
-        headers: {
-          Authorization: `Bearer ${token}`,
+      const res = await fetch(
+        "https://transport-backend-murex.vercel.app/routes-pickup",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
+      );
 
       if (!res.ok) {
         throw new Error(`Request failed: ${res.status}`);
@@ -63,12 +66,15 @@ export default function RoutePickupPage() {
     if (!token) return;
 
     try {
-      const res = await fetch(`http://localhost:5000/routes-pickup/${id}`, {
-        method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
+      const res = await fetch(
+        `https://transport-backend-murex.vercel.app/routes-pickup/${id}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
+      );
 
       if (!res.ok) {
         throw new Error("Failed to delete pickup");

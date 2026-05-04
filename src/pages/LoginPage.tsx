@@ -25,10 +25,13 @@ export default function LoginPage() {
     setMessage("");
 
     try {
-      const res = await axios.post("http://localhost:5000/auth/login", {
-        email,
-        password,
-      });
+      const res = await axios.post(
+        "https://transport-backend-murex.vercel.app/auth/login",
+        {
+          email,
+          password,
+        },
+      );
 
       const token = res.data.token;
       localStorage.setItem("token", token);
@@ -47,11 +50,14 @@ export default function LoginPage() {
     setMessage("");
 
     try {
-      await axios.post("http://localhost:5000/api/auth/create-admin", {
-        email: regEmail,
-        password: regPassword,
-        fullName: regFullName,
-      });
+      await axios.post(
+        "https://transport-backend-murex.vercel.app/auth/create-admin",
+        {
+          email: regEmail,
+          password: regPassword,
+          fullName: regFullName,
+        },
+      );
 
       setMessage("Admin registered successfully. You can login now!");
       setOpenRegister(false);
@@ -68,7 +74,9 @@ export default function LoginPage() {
         <h1 className="text-2xl font-bold mb-6 text-center">
           Student Transport Management Module
         </h1>
-
+        <p className="text-center mb-2">
+          email: admin@gmail.com <br /> password: admin@123
+        </p>
         {message && <div className="mb-4 text-red-600">{message}</div>}
 
         <form onSubmit={handleLogin} className="space-y-4">

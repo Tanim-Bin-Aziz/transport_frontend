@@ -20,12 +20,15 @@ export default function PickupPointsPage() {
   const fetchPickupPoints = async () => {
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:5000/pickup-points", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
+      const res = await fetch(
+        "https://transport-backend-murex.vercel.app/pickup-points",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
         },
-      });
+      );
 
       const data = await res.json();
       setPickupPoints(Array.isArray(data) ? data : []);
@@ -64,13 +67,16 @@ export default function PickupPointsPage() {
 
     await toast.promise(
       (async () => {
-        const res = await fetch(`http://localhost:5000/pickup-points/${p.id}`, {
-          method: "DELETE",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
+        const res = await fetch(
+          `https://transport-backend-murex.vercel.app/pickup-points/${p.id}`,
+          {
+            method: "DELETE",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
           },
-        });
+        );
 
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || "Failed to delete");

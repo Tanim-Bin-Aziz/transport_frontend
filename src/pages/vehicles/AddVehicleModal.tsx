@@ -40,8 +40,8 @@ export default function AddVehicleModal({
     try {
       const token = localStorage.getItem("token");
       const url = vehicle
-        ? `http://localhost:5000/vehicles/${vehicle.id}`
-        : "http://localhost:5000/vehicles";
+        ? `https://transport-backend-murex.vercel.app/vehicles/${vehicle.id}`
+        : "https://transport-backend-murex.vercel.app/vehicles";
       const method = vehicle ? "PUT" : "POST";
 
       const res = await fetch(url, {

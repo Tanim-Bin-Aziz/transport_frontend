@@ -29,12 +29,15 @@ export default function AddTransportFeeModal({
     const fetchRoutes = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await fetch("http://localhost:5000/routes", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
+        const res = await fetch(
+          "https://transport-backend-murex.vercel.app/routes",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
           },
-        });
+        );
         const data = await res.json();
         setRoutes(Array.isArray(data) ? data : []);
       } catch (err) {
@@ -55,20 +58,23 @@ export default function AddTransportFeeModal({
     setLoading(true);
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("http://localhost:5000/transport-fees", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
+      const res = await fetch(
+        "https://transport-backend-murex.vercel.app/transport-fees",
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            feeName,
+            routeId,
+            amount: Number(amount),
+            billingCycle,
+            feeType,
+          }),
         },
-        body: JSON.stringify({
-          feeName,
-          routeId,
-          amount: Number(amount),
-          billingCycle,
-          feeType,
-        }),
-      });
+      );
 
       const data = await res.json();
 

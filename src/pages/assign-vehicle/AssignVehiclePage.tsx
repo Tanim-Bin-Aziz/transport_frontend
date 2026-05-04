@@ -28,9 +28,12 @@ export default function AssignVehiclesPage() {
   const fetchAssignments = async () => {
     try {
       const token = localStorage.getItem("token");
-      const res = await fetch("http://localhost:5000/vehicle-assignments", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const res = await fetch(
+        "https://transport-backend-murex.vercel.app/vehicle-assignments",
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      );
       const data = await res.json();
       setAssignedVehicles(Array.isArray(data) ? data : []);
     } catch (err) {
@@ -43,9 +46,12 @@ export default function AssignVehiclesPage() {
     const fetchAssignments = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await fetch("http://localhost:5000/vehicle-assignments", {
-          headers: { Authorization: `Bearer ${token}` },
-        });
+        const res = await fetch(
+          "https://transport-backend-murex.vercel.app/vehicle-assignments",
+          {
+            headers: { Authorization: `Bearer ${token}` },
+          },
+        );
         const data = await res.json();
         setAssignedVehicles(Array.isArray(data) ? data : []);
       } catch (err) {
@@ -62,7 +68,7 @@ export default function AssignVehiclesPage() {
     try {
       const token = localStorage.getItem("token");
       const res = await fetch(
-        `http://localhost:5000/vehicle-assignments/${id}`,
+        `https://transport-backend-murex.vercel.app/vehicle-assignments/${id}`,
         {
           method: "DELETE",
           headers: { Authorization: `Bearer ${token}` },
